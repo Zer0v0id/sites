@@ -1,0 +1,112 @@
+/* Shared by the gallery and the bin pages. */
+:root {
+  color-scheme: light dark;
+  --bg: #0f1419;
+  --surface: #1a222d;
+  --text: #e8eef4;
+  --muted: #8b9aab;
+  --accent: #5eb8ff;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f6f9;
+    --surface: #fff;
+    --text: #1a2332;
+    --muted: #5c6b7a;
+    --accent: #0b6bcb;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--accent);
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+/* Photo frame, with a stand-in while a bin has no photo */
+.photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.photo img {
+  display: block;
+  width: 100%;
+}
+.photo.empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  color: var(--muted);
+  text-decoration: none;
+}
+.photo.empty::after {
+  content: "No photo yet";
+}
+
+/* Gallery */
+.bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bins .photo {
+  min-height: 8rem;
+}
+.bins .num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.3rem 0.8rem;
+  background: #000;
+  color: #fff;
+  border-bottom-right-radius: 12px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Bin page */
+.bin h1 {
+  font-size: 3rem;
+  line-height: 1;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+nav a,
+header a {
+  padding: 0.6rem 0;
+}
